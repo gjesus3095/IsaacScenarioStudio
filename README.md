@@ -7,7 +7,26 @@ experiment.
 The scenario YAML file is the source of truth. The GUI edits YAML, and the Isaac
 runner can execute that YAML directly without the GUI.
 
-## Installation
+## Quick Start
+
+From the repo root:
+
+```bash
+cd IsaacScenarioStudio
+uv sync
+export ISAAC_SIM_PATH=/isaac-sim
+./scripts/run_gui.sh
+```
+
+Use `./scripts/run_gui.sh` as the normal way to launch the GUI on Linux. It
+checks the Qt/X11 system dependency, installs it automatically on Debian/Ubuntu
+when missing, selects Wayland when appropriate, and then runs:
+
+```bash
+uv run python scripts/run_gui.py
+```
+
+## Installation Details
 
 This project targets Python 3.10 for compatibility with Isaac Sim and ROS
 workflows.
@@ -24,7 +43,14 @@ Without `uv`, install the dependencies in your preferred environment:
 python3 -m pip install PySide6 PyYAML
 ```
 
-On Ubuntu/X11, Qt 6.5+ also needs the system xcb cursor package:
+On Ubuntu/X11, Qt 6.5+ also needs the system xcb cursor package. The recommended
+launcher script handles this automatically when `apt` is available:
+
+```bash
+./scripts/run_gui.sh
+```
+
+Manual install:
 
 ```bash
 sudo apt update
@@ -32,18 +58,18 @@ sudo apt install libxcb-cursor0
 ```
 
 `pyproject.toml` cannot install this dependency because it is an OS package, not
-a Python package. You can use the project launcher script to check it and install
-it automatically on Debian/Ubuntu when missing:
+a Python package.
+
+If the script is not executable yet:
 
 ```bash
 chmod +x scripts/run_gui.sh
-./scripts/run_gui.sh
 ```
 
 If you are on Wayland and Qt tries to use X11/xcb, launch with:
 
 ```bash
-QT_QPA_PLATFORM=wayland uv run python scripts/run_gui.py
+QT_QPA_PLATFORM=wayland ./scripts/run_gui.sh
 ```
 
 ## Isaac Sim Path
@@ -51,7 +77,7 @@ QT_QPA_PLATFORM=wayland uv run python scripts/run_gui.py
 Set `ISAAC_SIM_PATH` to the root of your Isaac Sim installation:
 
 ```bash
-export ISAAC_SIM_PATH=/path/to/isaac-sim
+export ISAAC_SIM_PATH=/isaac-sim
 ```
 
 The GUI also has an Isaac Sim path field. If that field is filled, it is used
@@ -59,20 +85,22 @@ instead of `ISAAC_SIM_PATH`.
 
 ## Launch The GUI
 
+Recommended:
+
+```bash
+./scripts/run_gui.sh
+```
+
+Direct Python entrypoint, after dependencies and system Qt packages are ready:
+
 ```bash
 uv run python scripts/run_gui.py
 ```
 
-or:
+If you are not using `uv`:
 
 ```bash
 python3 scripts/run_gui.py
-```
-
-Recommended Linux launcher:
-
-```bash
-./scripts/run_gui.sh
 ```
 
 The GUI can:
@@ -88,6 +116,14 @@ The GUI can:
 - stream process stdout/stderr into the log panel
 
 ## Run A Scenario Manually
+
+The GUI starts Isaac by running:
+
+```bash
+$ISAAC_SIM_PATH/python.sh scripts/run_isaac_scenario.py --scenario <scenario.yaml>
+```
+
+You can run the same command yourself without the GUI.
 
 GUI mode is controlled by YAML:
 
@@ -110,6 +146,12 @@ $ISAAC_SIM_PATH/python.sh scripts/run_isaac_scenario.py --scenario examples/scen
 ```
 
 Replace placeholder USD paths in the example YAML before launching.
+
+Local Robee example generated during development:
+
+```bash
+$ISAAC_SIM_PATH/python.sh scripts/run_isaac_scenario.py --scenario examples/scenarios/new_scenario.yaml
+```
 
 ## Scenario YAML
 
