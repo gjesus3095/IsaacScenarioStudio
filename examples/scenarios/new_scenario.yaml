@@ -1,0 +1,100 @@
+scenario_name: test_scene
+simulation:
+  headless: false
+  use_ros2: true
+  use_sim_time: true
+  physics_dt: 0.005
+  rendering_dt: 0.05
+  duration_seconds: 10000.0
+robot:
+  name: robot
+  usd_path: /home/gmeza/Documents/Robee20/USD/USD/robee_r20_optV2.usd
+  prim_path: /World/root
+  pose:
+    position:
+    - 0.0
+    - 0.0
+    - 0.0
+    rotation_rpy:
+    - 0.0
+    - 0.0
+    - 0.0
+    scale:
+    - 1.0
+    - 1.0
+    - 1.0
+assets:
+- name: asset
+  usd_path: /home/gmeza/Documents/Robee20/USD/USD/robee_r20_optV2.usd
+  prim_path: /World/Environment
+  source_prim_path: /Environment
+  source_prim_candidates:
+  - /Environment
+  pose:
+    position:
+    - 0.0
+    - 0.0
+    - 0.0
+    rotation_rpy:
+    - 0.0
+    - 0.0
+    - 0.0
+    scale:
+    - 1.0
+    - 1.0
+    - 1.0
+  reset_behavior:
+    enabled: true
+    mode: delete_and_respawn
+- name: ground
+  usd_path: /home/gmeza/Documents/Robee20/USD/USD/robee_r20_optV2.usd
+  prim_path: /World/GroundPlane
+  source_prim_path: /GroundPlane
+  source_prim_candidates:
+  - /GroundPlane
+  pose:
+    position:
+    - 0.0
+    - 0.0
+    - 0.0
+    rotation_rpy:
+    - 0.0
+    - 0.0
+    - 0.0
+    scale:
+    - 1.0
+    - 1.0
+    - 1.0
+  reset_behavior:
+    enabled: true
+    mode: delete_and_respawn
+lights:
+- name: dome_light
+  type: dome
+  intensity: 500.0
+  color:
+  - 1.0
+  - 1.0
+  - 1.0
+sensors:
+- name: front_lidar
+  type: rtx_lidar
+  parent_prim: ''
+  prim_path: /World/Robot/front_lidar
+  frame_id: laser_frame
+  topic: /scan
+  publish_laserscan: true
+  publish_pointcloud: true
+  pose:
+    position:
+    - 0.0
+    - 0.0
+    - 0.0
+    rotation_rpy:
+    - 0.0
+    - 0.0
+    - 0.0
+    scale:
+    - 1.0
+    - 1.0
+    - 1.0

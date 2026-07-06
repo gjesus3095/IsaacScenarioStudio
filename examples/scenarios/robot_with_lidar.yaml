@@ -1,0 +1,52 @@
+scenario_name: robot_with_lidar
+
+simulation:
+  headless: false
+  use_ros2: true
+  use_sim_time: true
+  physics_dt: 0.005
+  rendering_dt: 0.05
+  duration_seconds: 10000.0
+
+robot:
+  name: robee
+  usd_path: /absolute/path/to/robot.usd
+  prim_path: /World/Robot
+  pose:
+    position: [0.0, 0.0, 0.0]
+    rotation_rpy: [0.0, 0.0, 0.0]
+    scale: [1.0, 1.0, 1.0]
+
+assets:
+  - name: table
+    usd_path: /absolute/path/to/table.usd
+    prim_path: /World/Table
+    source_prim_path: ''
+    source_prim_candidates: []
+    pose:
+      position: [1.0, 0.0, 0.0]
+      rotation_rpy: [0.0, 0.0, 0.0]
+      scale: [1.0, 1.0, 1.0]
+    reset_behavior:
+      enabled: true
+      mode: delete_and_respawn
+
+lights:
+  - name: dome_light
+    type: dome
+    intensity: 500.0
+    color: [1.0, 1.0, 1.0]
+
+sensors:
+  - name: front_lidar
+    type: rtx_lidar
+    parent_prim: /World/Robot/base_link
+    prim_path: /World/Robot/front_lidar
+    frame_id: laser_frame_HF
+    topic: /scanHF
+    publish_laserscan: true
+    publish_pointcloud: false
+    pose:
+      position: [0.3, 0.0, 0.8]
+      rotation_rpy: [0.0, 0.0, 0.0]
+      scale: [1.0, 1.0, 1.0]

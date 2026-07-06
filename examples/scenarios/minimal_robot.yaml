@@ -1,0 +1,28 @@
+scenario_name: minimal_robot
+
+simulation:
+  headless: false
+  use_ros2: true
+  use_sim_time: true
+  physics_dt: 0.005
+  rendering_dt: 0.05
+  duration_seconds: 10000.0
+
+robot:
+  name: robee
+  usd_path: /absolute/path/to/robot.usd
+  prim_path: /World/Robot
+  pose:
+    position: [0.0, 0.0, 0.0]
+    rotation_rpy: [0.0, 0.0, 0.0]
+    scale: [1.0, 1.0, 1.0]
+
+assets: []
+
+lights:
+  - name: dome_light
+    type: dome
+    intensity: 500.0
+    color: [1.0, 1.0, 1.0]
+
+sensors: []

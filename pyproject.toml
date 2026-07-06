@@ -1,0 +1,23 @@
+[project]
+name = "isaac-scenario-studio"
+version = "0.1.0"
+description = "Config-driven GUI launcher for Isaac Sim scenarios"
+readme = "README.md"
+requires-python = ">=3.10,<3.12"
+dependencies = [
+    "PySide6>=6.6",
+    "PyYAML>=6.0",
+]
+
+[project.scripts]
+isaac-scenario-studio = "isaac_scenario_studio.app.main:main"
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.uv]
+package = true
+
+[tool.setuptools.packages.find]
+include = ["isaac_scenario_studio*"]
